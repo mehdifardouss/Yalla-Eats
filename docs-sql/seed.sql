@@ -2,10 +2,11 @@
 -- Étape 2 — Insérer les données
 -- Fichier : `seed.sql`
 
--- [ ] Insérer au moins 5 restaurants : un fermé, un sans plat et au moins 3 types de cuisine.
--- [ ] Insérer au moins 20 plats : 5 catégories minimum, prix variés et dates réparties sur plusieurs mois.
+
+
 -- [ ] Inventer les noms des restaurants et des plats.
 
+-- [ ] Insérer au moins 5 restaurants : un fermé, un sans plat et au moins 3 types de cuisine.
 
 INSERT INTO restaurants (nom, pseudo_gerant, type_cuisine, ouvert)
 VALUES
@@ -15,7 +16,7 @@ VALUES
 ('Yalla Tajine', 'tajine_manager', 'marocaine', TRUE),
 ('Yalla pastilla', 'pastilla-manager', 'marocaine', TRUE);
 
-
+-- [ ] Insérer au moins 20 plats : 5 catégories minimum, prix variés et dates réparties sur plusieurs mois.
 
 INSERT INTO plats (nom,categorie, prix,date_ajout,temps_preparation,restaurant_id)
 VALUES
