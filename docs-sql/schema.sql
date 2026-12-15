@@ -1,3 +1,14 @@
+
+-- Fichier : `schema.sql`
+
+-- [ ] Dessiner l'ERD des deux tables : attributs, clés primaires, clé étrangère et cardinalités.
+-- [ ] Lancer Docker avec docker compose up -d et se connecter avec psql.
+-- [ ] Créer la base yalla_eats et les deux tables avec les contraintes adaptées : NOT NULL, DEFAULT, CHECK, ON DELETE.
+-- [ ] Vérifier la structure avec \d plats.
+
+
+
+
 CREATE TABLE restaurants (
     id SERIAL PRIMARY KEY,
     nom VARCHAR(100) NOT NULL,
