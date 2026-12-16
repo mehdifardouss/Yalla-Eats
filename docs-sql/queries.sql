@@ -40,35 +40,35 @@ WHERE temps_preparation > 45;
 
 -- [ ] Afficher les plats entre 30 et 80 DH.
 SELECT * FROM plats
-WHERE  temps_preparation >= 30
-AND temps_preparation <= 80;
+WHERE  prix >= 30
+AND prix <= 80;
     -- on peut aussi etuliser 
-WHERE temps_preparation BETWEEN 30 AND 80;
+WHERE prix BETWEEN 30 AND 80;
 
 -- [ ] Rechercher les plats contenant « poulet » dans leur nom.
 
 SELECT *
 FROM plats
 WHERE nom ILIKE  '%poulet%';
--- pour le debut on etulise 
-WHERE nom ILIKE  'poulet%';
--- pour le debu on etulise 
-WHERE nom ILIKE  '%poulet';
+-- -- pour le debut on etulise 
+-- WHERE nom ILIKE  'poulet%';
+-- -- pour le debu on etulise 
+-- WHERE nom ILIKE  '%poulet';
 
 -- [ ] Afficher les Tajines, Couscous et Pastillas en une requête.
 SELECT *
 FROM plats
-WHERE categorie = 'Tajine'
-OR categorie = 'Couscous'
-OR categorie = 'Pastilla';
-  -- on peut aussi etuliser 
+-- WHERE categorie = 'Tajine'
+-- OR categorie = 'Couscous'
+-- OR categorie = 'Pastilla';
+--   -- on peut aussi etuliser 
 WHERE categorie IN ('Tajine', 'Couscous', 'Pastilla');
 
 
 -- [ ] Afficher les restaurants fermés de type healthy.
 SELECT * FROM restaurants 
 WHERE type_cuisine = 'healthy'
-AND ouvert = FALSE
+AND ouvert = FALSE;
 
 
 -- Niveau 3 — Trier et limiter
@@ -86,7 +86,7 @@ SELECT * FROM plats  ORDER BY prix ASC LIMIT 3 ;
 SELECT * FROM plats ORDER BY categorie ASC, nom ASC;
 
 -- [ ] Afficher les 10 derniers plats ajoutés.
-SELECT * FROM plats ORDER BY date_ajout DESX  LIMIT 10;
+SELECT * FROM plats ORDER BY date_ajout DESC  LIMIT 10;
 
 
 -- Niveau 4 — Calculer
@@ -108,3 +108,33 @@ SELECT SUM(temps_preparation) / 60.0 AS somme_temps FROM plats;
 -- [ ] Compter les plats du restaurant n°1.
 SELECT COUNT(*) FROM plats
 WHERE restaurant_id = 1; 
+
+
+
+
+-- Niveau 5 — Regrouper
+
+-- [ ] Compter les plats par catégorie.
+SELECT categorie,COUNT(*)AS totale_plats FROM plats
+GROUP BY categorie; 
+
+-- [ ] Calculer les commandes par catégorie, de la plus à la moins commandée.
+SELECT categorie,SUM(nombre_commandes) AS totale_commandes  FROM plats 
+GROUP BY categorie
+ORDER BY  totale_commandes DESC ;
+
+-- [ ] Afficher les catégories contenant au moins 3 plats.
+
+SELECT   categorie, COUNT(*) AS total_plats FROM plats
+GROUP BY categorie
+HAVING COUNT(*) >= 3;
+
+-- [ ] Compter les plats par restaurant.
+SELECT  restaurant_id, COUNT(*) AS total_plats FROM plats 
+GROUP BY  restaurant_id  ; 
+
+-- [ ] Afficher les restaurants proposant au moins 5 plats.
+SELECT restaurant_id, COUNT(*) AS total_plats FROM plats 
+GROUP BY restaurant_id
+HAVING COUNT(*)>= 5;
+
