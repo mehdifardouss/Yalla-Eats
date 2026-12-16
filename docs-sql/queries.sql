@@ -92,9 +92,19 @@ SELECT * FROM plats ORDER BY date_ajout DESX  LIMIT 10;
 -- Niveau 4 — Calculer
 
 -- [ ] Compter le nombre total de plats.
+SELECT COUNT(*)AS totale_plats FROM plats; 
 -- [ ] Calculer le prix moyen avec 2 décimales.
--- [ ] Afficher le prix minimum et maximum.
--- [ ] Calculer le nombre total de commandes.
--- [ ] Calculer le temps total de préparation en heures.
--- [ ] Compter les plats du restaurant n°1.
+SELECT ROUND(AVG(prix),2) AS moyenne_prix FROM plats;
 
+-- [ ] Afficher le prix minimum et maximum.
+SELECT MIN(prix) AS min_prix FROM plats;
+SELECT MAX(prix) AS max_prix FROM plats;
+-- [ ] Calculer le nombre total de commandes.
+SELECT SUM(nombre_commandes) AS totale_commandes FROM plats; 
+
+-- [ ] Calculer le temps total de préparation en heures.
+SELECT SUM(temps_preparation) / 60.0 AS somme_temps FROM plats;
+
+-- [ ] Compter les plats du restaurant n°1.
+SELECT COUNT(*) FROM plats
+WHERE restaurant_id = 1; 
