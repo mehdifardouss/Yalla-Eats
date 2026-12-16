@@ -70,3 +70,31 @@ SELECT * FROM restaurants
 WHERE type_cuisine = 'healthy'
 AND ouvert = FALSE
 
+
+-- Niveau 3 — Trier et limiter
+
+-- [ ] Trier les plats du plus récent au plus ancien.
+SELECT * FROM plats ORDER BY date_ajout DESC;
+
+-- [ ] Afficher le Top 5 des plats les plus commandés.
+SELECT * FROM plats  ORDER BY nombre_commandes DESC LIMIT 5 ;
+
+-- [ ] Afficher les 3 plats les moins chers.
+SELECT * FROM plats  ORDER BY prix ASC LIMIT 3 ;
+
+-- [ ] Trier par catégorie, puis par nom.
+SELECT * FROM plats ORDER BY categorie ASC, nom ASC;
+
+-- [ ] Afficher les 10 derniers plats ajoutés.
+SELECT * FROM plats ORDER BY date_ajout DESX  LIMIT 10;
+
+
+-- Niveau 4 — Calculer
+
+-- [ ] Compter le nombre total de plats.
+-- [ ] Calculer le prix moyen avec 2 décimales.
+-- [ ] Afficher le prix minimum et maximum.
+-- [ ] Calculer le nombre total de commandes.
+-- [ ] Calculer le temps total de préparation en heures.
+-- [ ] Compter les plats du restaurant n°1.
+
