@@ -23,3 +23,50 @@ SELECT DISTINCT categorie FROM plats;
 
 
 
+-- Niveau 2 — Filtrer
+
+-- [ ] Afficher les desserts.
+SELECT * FROM plats
+WHERE categorie = 'Dessert';
+
+-- [ ] Afficher les plats du restaurant n°2.
+SELECT * FROM plats
+WHERE restaurant_id  = 2;
+
+-- [ ] Afficher les plats nécessitant plus de 45 minutes.
+SELECT * FROM plats
+WHERE temps_preparation > 45;
+
+
+-- [ ] Afficher les plats entre 30 et 80 DH.
+SELECT * FROM plats
+WHERE  temps_preparation >= 30
+AND temps_preparation <= 80;
+    -- on peut aussi etuliser 
+WHERE temps_preparation BETWEEN 30 AND 80;
+
+-- [ ] Rechercher les plats contenant « poulet » dans leur nom.
+
+SELECT *
+FROM plats
+WHERE nom ILIKE  '%poulet%';
+-- pour le debut on etulise 
+WHERE nom ILIKE  'poulet%';
+-- pour le debu on etulise 
+WHERE nom ILIKE  '%poulet';
+
+-- [ ] Afficher les Tajines, Couscous et Pastillas en une requête.
+SELECT *
+FROM plats
+WHERE categorie = 'Tajine'
+OR categorie = 'Couscous'
+OR categorie = 'Pastilla';
+  -- on peut aussi etuliser 
+WHERE categorie IN ('Tajine', 'Couscous', 'Pastilla');
+
+
+-- [ ] Afficher les restaurants fermés de type healthy.
+SELECT * FROM restaurants 
+WHERE type_cuisine = 'healthy'
+AND ouvert = FALSE
+
