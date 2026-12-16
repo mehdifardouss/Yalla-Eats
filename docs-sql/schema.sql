@@ -39,7 +39,7 @@ CREATE TABLE plats (
             'Burger',
             'Salade',
             'Dessert',
-            'pates',
+            'Dessert',
             'Boisson'
         )
     ),

@@ -9,8 +9,8 @@
 
 INSERT INTO plats (nom,categorie,prix, date_ajout,temps_preparation,restaurant_id)
 VALUES
-('pizza youssoufia', 'Pizza', 65, CURRENT_DATE, 25, 2);
-
+('pizza youssoufia', 'Pizza', 65, CURRENT_DATE, 25, 2),
+('tacos akhawayn', 'street_food', 45, CURRENT_DATE, 22, 3);
 
 
 SELECT id, nom, nombre_commandes
@@ -31,6 +31,7 @@ WHERE id = 21;
 
 DELETE FROM plats
 WHERE id = 21;
+
 
 
     -- INSERT INTO restaurants (nom, pseudo_gerant, type_cuisine, ouvert)
@@ -75,4 +76,9 @@ WHERE id = 21;
     -- WHERE id = 15;
     -- DELETE FROM plats
     -- WHERE id = 12;
+
+
+
+
+
 
