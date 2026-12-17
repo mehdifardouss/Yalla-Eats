@@ -1,18 +1,13 @@
     -- Étape 3 — Manipuler les données (CRUD)
     -- Fichier : `crud.sql`
-
+    
     -- [ ] INSERT : ajouter un plat à un restaurant.
-    -- [ ] UPDATE : augmenter le nombre de commandes d'un plat de 1.
-    -- [ ] DELETE : retirer un plat de la carte.
-    -- Attention : chaque UPDATE et DELETE doit être précédé d'un SELECT de vérification.
-
-
 INSERT INTO plats (nom,categorie,prix, date_ajout,temps_preparation,restaurant_id)
 VALUES
 ('pizza youssoufia', 'Pizza', 65, CURRENT_DATE, 25, 2),
 ('tacos akhawayn', 'street_food', 45, CURRENT_DATE, 22, 3);
 
-
+ -- [ ] UPDATE : augmenter le nombre de commandes d'un plat de 1.
 SELECT id, nom, nombre_commandes
 FROM plats
 WHERE id = 1;
@@ -23,7 +18,7 @@ SET nombre_commandes = nombre_commandes + 1
 WHERE id = 1;
 
 
-
+  -- [ ] DELETE : retirer un plat de la carte.
 SELECT id, nom, categorie
 FROM plats
 WHERE id = 21;

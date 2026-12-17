@@ -3,9 +3,6 @@
 -- Fichier : `seed.sql`
 
 
-
--- [ ] Inventer les noms des restaurants et des plats.
-
 -- [ ] Insérer au moins 5 restaurants : un fermé, un sans plat et au moins 3 types de cuisine.
 
 INSERT INTO restaurants (nom, pseudo_gerant, type_cuisine, ouvert)
