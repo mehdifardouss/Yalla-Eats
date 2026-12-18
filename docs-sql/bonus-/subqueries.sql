@@ -75,4 +75,27 @@ WHERE p.prix > (
         WHERE p2.restaurant_id = p.restaurant_id
     );
 
-    -- afficher les plats dont le prix est égal au prix maximum de leur restaurant.
+
+
+-- Afficher les plats dont le prix est superieur
+-- a au moins un prix des plats du restaurant numero 3.
+
+    SELECT p.nom ,p.temps_preparation,p.restaurant_id FROM plats AS p 
+    WHERE p.temps_preparation > ANY (
+        SELECT temps_preparation 
+        FROM plats 
+        WHERE restaurant_id = 3
+    );
+
+-- Afficher les plats dont le prix est inferieur
+-- a TOUS les prix des plats du restaurant numero 2.
+
+SELECT p.nom ,p.prix,p.restaurant_id FROM plats AS p
+WHERE  p.prix < ALL (
+    select prix 
+    FROM plats 
+    WHERE restaurant_id = 2;
+    );
+
+
+
