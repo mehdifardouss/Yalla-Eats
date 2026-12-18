@@ -1,6 +1,7 @@
 
 
 ------------------------------------------------- SOUS-REQUETES DANS WHERE
+--Utiliser AVG dans une sous-requete
 
 SELECT * FROM plats
 WHERE prix > (
@@ -52,4 +53,26 @@ FROM (SELECT restaurant_id, SUM(nombre_commandes) AS total_commandes FROM plats
 ) AS statistiques
 WHERE statistiques.total_commandes > 100;
 
+-------------------------------------------------------Les sous-requêtes corrélées
 
+
+--afficher les plats dont le prix est supérieur à la moyenne des prix des plats de leur propre restaurant.
+
+
+SELECT * FROM plats AS p
+WHERE p.prix > (
+    SELECT AVG(p2.prix)
+    FROM plats AS p2
+    WHERE p2.restaurant_id = p.restaurant_id
+);
+
+-- afficher les plats dont le nombre de commandes est supérieur à la moyenne des commandes des plats de leur propre restaurant.
+
+    SELECT * FROM plats AS P
+    WHERE p.nombre_commandes > (
+        SELECT AVG(p2.nombre_commandes)
+        FROM plats AS p2 
+        WHERE p2.restaurant_id = p.restaurant_id
+    );
+
+    -- afficher les plats dont le prix est égal au prix maximum de leur restaurant.
